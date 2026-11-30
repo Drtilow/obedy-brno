@@ -202,23 +202,23 @@
     "dostupne": true,
     "polozky": [
       {
-        "nazev": "Hovězí vývar s nudlemi a zeleninou",
+        "nazev": "Česnečka se zeleninou a brambory",
         "cena": "v ceně"
       },
       {
-        "nazev": "Lasagne Quattro Formaggi (Grilovaná kuřecí prsíčka, sýrová omáčka ze čtyř druhů sýru, bešamel) salátek",
+        "nazev": "Smažený holandský řízek se sýrem, bramborová kaše a kyselá okurka",
         "cena": "174"
       },
       {
-        "nazev": "Hovězí svíčková, redukce z brusinek, citron a houskový knedlík",
-        "cena": "214"
+        "nazev": "Lasagne s hovězím boloňským masovým ragú, sýr Gran Moravia a salátkem",
+        "cena": "194"
       },
       {
-        "nazev": "Chicken & Cheese Wrap (Grilované kuřecí prsíčka, cheddar, slanina, ledový salát, limetková mayo) hranolky a dresink",
+        "nazev": "Tortilla plněná grilovanými kuřecími prsíčky, cheddarem, rajčátky, salátem a dipem, hranolky s dresinkem",
         "cena": "184"
       },
       {
-        "nazev": "Grilovaná vepřová kotleta s krémovou žampionovou omáčkou a pečené slaninové brambory, salátek",
+        "nazev": "Grilovaná vepřová kotleta s krémovou dijonskou omáčkou, pečené slaninové brambory a salátek",
         "cena": "184"
       }
     ],
