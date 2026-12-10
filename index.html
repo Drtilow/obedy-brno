@@ -261,18 +261,45 @@
       box-shadow: 0 0 0 4px rgba(0, 170, 108, 0.15);
     }
 
+    /* Skryje nativní křížek prohlížeče u type="search", aby nebyla dvě × vedle sebe */
+    .search-input::-webkit-search-decoration,
+    .search-input::-webkit-search-cancel-button,
+    .search-input::-webkit-search-results-button,
+    .search-input::-webkit-search-results-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+      display: none;
+    }
+
+    .search-input::-ms-clear {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
     .clear-search-btn {
       position: absolute;
-      right: 14px;
+      right: 12px;
       top: 50%;
       transform: translateY(-50%);
       background: none;
       border: none;
       color: var(--text-light);
       cursor: pointer;
-      font-size: 1.2rem;
-      padding: 4px;
+      font-size: 1.25rem;
+      line-height: 1;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
       display: none;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .clear-search-btn:hover {
+      background: var(--pill-bg);
+      color: var(--text-dark);
     }
 
     /* Rychlé filtry (Filter pills) */
@@ -1213,7 +1240,7 @@
 
   searchInput.addEventListener('input', (e) => {
     const val = e.target.value;
-    clearSearchBtn.style.display = val ? 'block' : 'none';
+    clearSearchBtn.style.display = val ? 'flex' : 'none';
     renderData(val);
   });
 
