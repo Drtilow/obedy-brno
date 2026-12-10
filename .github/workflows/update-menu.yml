@@ -1,14 +1,21 @@
 name: Aktualizace menu
 
 on:
+  # Primární spolehlivé spouštění: externí plánovač (např. cron-job.org / Cloudflare Worker)
+  # volající GitHub API endpoint workflow_dispatch — obchází frontu GitHub schedule a běží okamžitě.
+  workflow_dispatch:
   schedule:
-    # Vyhýbáme se celé hodině (:00) a špičce 05:00 UTC, kde GitHub Actions nabíral až 8hodinové zpoždění.
+    # Záložní cron přímo na GitHub Actions (na free tieru může mít zpoždění i několik hodin).
     # Spouštíme pouze v pracovní dny (pondělí–pátek: 1-5).
     # 1. ranní běh: 06:23 UTC (07:23 SEČ v zimě / 08:23 SELČ v létě)
     - cron: '23 6 * * 1-5'
     # 2. záložní běh: 07:41 UTC (08:41 SEČ v zimě / 09:41 SELČ v létě)
     - cron: '41 7 * * 1-5'
-  workflow_dispatch:
+
+# Zabrání souběžnému pushi, pokud se potká workflow_dispatch se zpožděným cronem.
+concurrency:
+  group: update-menu
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -44,7 +51,8 @@ jobs:
           if git diff --cached --quiet; then
             echo "menu.json se nezměnil, commit se přeskakuje."
           else
-            git commit -m "Aktualizace menu.json ($(date -u +%Y-%m-%d))"
+            DATUM_CZ=$(TZ=Europe/Prague date +%Y-%m-%d)
+            git commit -m "Aktualizace menu.json ($DATUM_CZ)"
             if ! git pull --rebase origin main; then
               echo "::error::git pull --rebase selhal, nejspíš kvůli konfliktu s mezitímní změnou na GitHubu. Commit s aktualizací menu.json zůstal jen lokálně v tomto běhu a nebyl napushnutý - je potřeba ruční zásah (podívat se, co se v repozitáři mezitím změnilo, a konflikt vyřešit)."
               exit 1

@@ -136,7 +136,37 @@
     .nav-right-meta {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+    }
+
+    .refresh-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .refresh-btn:hover {
+      background: var(--ta-green-light);
+      color: var(--ta-green-dark);
+      border-color: var(--ta-green-border);
+    }
+
+    .refresh-btn.loading svg {
+      animation: spin-refresh 0.8s linear infinite;
+    }
+
+    @keyframes spin-refresh {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
     .date-badge {
@@ -540,7 +570,8 @@
       text-decoration: none;
     }
 
-    .card-tag.address-link:hover {
+    .card-tag.address-link:hover,
+    .card-tag.web-link:hover {
       background: var(--ta-green-light);
       color: var(--ta-green-dark);
     }
@@ -746,6 +777,12 @@
           <span class="dot-live"></span>
           <span id="datum-text">Dnes</span>
         </div>
+        <button type="button" id="refresh-btn" class="refresh-btn" title="Obnovit menu" aria-label="Obnovit menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+            <polyline points="21 3 21 9 15 9"></polyline>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
@@ -811,16 +848,16 @@
   let VSECHNA_DATA = [];
   let AKTIVNI_FILTER = 'all';
 
-  // Reprezentativní hodnocení a tagy restaurací
+  // Reprezentativní hodnocení, adresy, odkazy a tagy restaurací
   const HODNOCENI_MAPA = {
-    'Korzar': { skore: '4.8', recenzi: '240', badge: '⭐ Volba hostů', kuchyne: '$$ · Česká / Grill' },
-    'Pizzerie VIVA': { skore: '4.7', recenzi: '190', badge: '🍕 Oblíbené', kuchyne: '$$ · Italská / Pizza' },
-    'SONO Grill & Bar': { skore: '4.9', recenzi: '310', badge: '🏆 Nejlépe hodnocené', kuchyne: '$$$ · Moderní Grill' },
-    'Fresh Menu (Šumavská/Veveří)': { skore: '4.6', recenzi: '150', badge: '🥗 Zdravý výběr', kuchyne: '$ · Denní bistro' },
-    'Plzeňský dvůr': { skore: '4.7', recenzi: '280', badge: '🍺 Tradiční hospoda', kuchyne: '$$ · Česká klasika' },
-    'U Nemilosrdných Bratří': { skore: '4.5', recenzi: '110', badge: 'Klidné bistro', kuchyne: '$ · Domácí kuchyně' },
-    'U Primů': { skore: '4.6', recenzi: '175', badge: 'Poctivá klasika', kuchyne: '$ · Česká kuchyně' },
-    'U Dřeváka Beer&Grill': { skore: '4.8', recenzi: '265', badge: '🔥 Skvělý grill', kuchyne: '$$ · Burgery & Grill' },
+    'Korzar': { skore: '4.8', recenzi: '240', badge: '⭐ Volba hostů', kuchyne: '$$ · Česká / Grill', adresa: 'Minská 26', web: 'https://korzar.com/obedove-menu' },
+    'Pizzerie VIVA': { skore: '4.7', recenzi: '190', badge: '🍕 Oblíbené', kuchyne: '$$ · Italská / Pizza', adresa: 'Králova 1', web: 'https://pizzerie-viva.cz/' },
+    'SONO Grill & Bar': { skore: '4.9', recenzi: '310', badge: '🏆 Nejlépe hodnocené', kuchyne: '$$$ · Moderní Grill', adresa: 'Veveří 113', web: 'https://www.sonogrillbar.cz/obedove-menu/' },
+    'Fresh Menu (Šumavská/Veveří)': { skore: '4.6', recenzi: '150', badge: '🥗 Zdravý výběr', kuchyne: '$ · Denní bistro', adresa: 'Šumavská 15 / Veveří 102', web: 'http://www.fresh-menu.cz/' },
+    'Plzeňský dvůr': { skore: '4.7', recenzi: '280', badge: '🍺 Tradiční hospoda', kuchyne: '$$ · Česká klasika', adresa: 'Šumavská 29a', web: 'https://plzenskydvur.cz/tydenni-menu' },
+    'U Nemilosrdných Bratří': { skore: '4.5', recenzi: '110', badge: 'Klidné bistro', kuchyne: '$ · Domácí kuchyně', adresa: 'Kounicova 83', web: 'https://unemilosrdnychbratri.cz/?lang=cs' },
+    'U Primů': { skore: '4.6', recenzi: '175', badge: 'Poctivá klasika', kuchyne: '$ · Česká kuchyně', adresa: 'Minská 20', web: 'https://www.uprimu.cz/tydenni-menu/' },
+    'U Dřeváka Beer&Grill': { skore: '4.8', recenzi: '265', badge: '🔥 Skvělý grill', kuchyne: '$$ · Burgery & Grill', adresa: 'Dřevařská 22', web: 'https://udrevaka.cz/menu/pages/poledni-menu' },
   };
 
   function ziskejMetadata(nazev) {
@@ -858,17 +895,63 @@
     return text;
   }
 
+  function escapeHtml(text) {
+    return String(text ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function bezDiakritiky(text) {
+    return String(text ?? '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+  }
+
   function rozpoznejPoznamku(nazev) {
-    const m = nazev.match(/^\s*(bezlepkov[ée])[-\s]*/i);
-    if (!m) return { poznamka: null, nazev };
-    return { poznamka: 'BEZ LEPKU', nazev: nazev.slice(m[0].length) };
+    const prefix = nazev.match(/^\s*(bezlepkov[ýéáí])[-\s:]*/i);
+    if (prefix) {
+      return { poznamka: 'BEZ LEPKU', nazev: nazev.slice(prefix[0].length) };
+    }
+    if (/\bBL\b/.test(nazev)) {
+      return { poznamka: 'BEZ LEPKU', nazev: nazev.replace(/\s*\(?BL\)?\s*$/i, '').trim() };
+    }
+    return { poznamka: null, nazev };
   }
 
   function highlightQuery(text, query) {
-    if (!query) return text;
-    const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const regex = new RegExp(`(${escaped})`, 'gi');
-    return text.replace(regex, '<mark class="highlight">$1</mark>');
+    const str = String(text ?? '');
+    const qNorm = bezDiakritiky(query).trim();
+    if (!qNorm) return escapeHtml(str);
+
+    let norm = '';
+    const origIndex = [];
+    for (let i = 0; i < str.length; i++) {
+      const chNorm = str[i].normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      for (let j = 0; j < chNorm.length; j++) {
+        norm += chNorm[j];
+        origIndex.push(i);
+      }
+    }
+
+    let result = '';
+    let lastOrig = 0;
+    let pos = 0;
+    while ((pos = norm.indexOf(qNorm, pos)) !== -1) {
+      const startOrig = origIndex[pos];
+      const endOrig = origIndex[pos + qNorm.length - 1] + 1;
+      if (startOrig >= lastOrig) {
+        result += escapeHtml(str.slice(lastOrig, startOrig));
+        result += `<mark class="highlight">${escapeHtml(str.slice(startOrig, endOrig))}</mark>`;
+        lastOrig = endOrig;
+      }
+      pos += qNorm.length;
+    }
+    result += escapeHtml(str.slice(lastOrig));
+    return result;
   }
 
   function vytvorPolozkuHtml(polozka, searchQuery = '') {
@@ -885,15 +968,19 @@
             ${nazevDisplay}
           </div>
         </div>
-        <span class="food-price">${formatujCenu(polozka.cena)}</span>
+        <span class="food-price">${escapeHtml(formatujCenu(polozka.cena))}</span>
       </div>`;
   }
 
   function vytvorObsahKarty(restaurace, searchQuery = '') {
     if (restaurace.typ === 'obrazek') {
+      const bezpecneUrl = escapeHtml(restaurace.obrazek_url || '');
+      const bezpecnyNazev = escapeHtml(restaurace.restaurace || '');
       return `
         <div class="image-body">
-          <img src="${restaurace.obrazek_url}" alt="Menu – ${restaurace.restaurace}" loading="lazy" onclick="window.open(this.src, '_blank')">
+          <a href="${bezpecneUrl}" target="_blank" rel="noopener noreferrer">
+            <img src="${bezpecneUrl}" alt="Menu – ${bezpecnyNazev}" loading="lazy">
+          </a>
         </div>`;
     }
 
@@ -901,7 +988,7 @@
       return `
         <div class="unavailable-body">
           <div class="unavailable-icon">☕</div>
-          <div class="unavailable-text">${restaurace.duvod || 'Dnes menu není k dispozici'}</div>
+          <div class="unavailable-text">${escapeHtml(restaurace.duvod || 'Dnes menu není k dispozici')}</div>
         </div>`;
     }
 
@@ -911,8 +998,8 @@
     const hlavniRaw = maPolevku ? polozky.slice(1) : polozky;
     const hlavni = hlavniRaw.map((p, i) => ({ ...p, cislo: i + 1 }));
 
-    // Filtrování
-    const q = searchQuery.toLowerCase().trim();
+    // Filtrování (bez diakritiky)
+    const qNorm = bezDiakritiky(searchQuery).trim();
     let zobrazenyHlavni = hlavni;
     let polevkaOdpovida = true;
 
@@ -920,35 +1007,35 @@
     if (AKTIVNI_FILTER === 'soup') {
       if (!polevka) return null; // Skryje celou restauraci, pokud nemá polévku
     } else if (AKTIVNI_FILTER === 'gluten') {
-      zobrazenyHlavni = zobrazenyHlavni.filter(p => /bezlepkov/i.test(p.nazev) || /\bBL\b/i.test(p.nazev));
-      polevkaOdpovida = polevka && (/bezlepkov/i.test(polevka.nazev) || /\bBL\b/i.test(polevka.nazev));
+      zobrazenyHlavni = zobrazenyHlavni.filter(p => /bezlepkov/i.test(p.nazev) || /\bBL\b/.test(p.nazev));
+      polevkaOdpovida = polevka && (/bezlepkov/i.test(polevka.nazev) || /\bBL\b/.test(polevka.nazev));
       if (!polevkaOdpovida && zobrazenyHlavni.length === 0) return null;
     } else if (AKTIVNI_FILTER === 'price') {
       zobrazenyHlavni = zobrazenyHlavni.filter(p => ziskejCiselnouCenu(p.cena) <= 185);
       if (zobrazenyHlavni.length === 0) return null;
     }
 
-    // Aplikace textového vyhledávání
-    if (q) {
-      const jmenoRestauraceOdpovida = restaurace.restaurace.toLowerCase().includes(q);
+    // Aplikace textového vyhledávání (nerozlišuje diakritiku)
+    if (qNorm) {
+      const jmenoRestauraceOdpovida = bezDiakritiky(restaurace.restaurace).includes(qNorm);
       if (!jmenoRestauraceOdpovida) {
-        zobrazenyHlavni = zobrazenyHlavni.filter(p => p.nazev.toLowerCase().includes(q));
-        polevkaOdpovida = polevka && polevka.nazev.toLowerCase().includes(q);
+        zobrazenyHlavni = zobrazenyHlavni.filter(p => bezDiakritiky(p.nazev).includes(qNorm));
+        polevkaOdpovida = polevka && bezDiakritiky(polevka.nazev).includes(qNorm);
       }
     }
 
     const soupHtml = (polevka && polevkaOdpovida) ? `
       <div class="soup-banner">
         <span class="soup-badge">Polévka</span>
-        <span class="soup-name">${highlightQuery(polevka.nazev, q)}</span>
-        <span class="soup-price">${polevka.cena === 'v ceně' ? 'v ceně' : formatujCenu(polevka.cena)}</span>
+        <span class="soup-name">${highlightQuery(polevka.nazev, searchQuery)}</span>
+        <span class="soup-price">${polevka.cena === 'v ceně' ? 'v ceně' : escapeHtml(formatujCenu(polevka.cena))}</span>
       </div>` : '';
 
     const seznamHtml = zobrazenyHlavni.length
-      ? `<div class="food-list">${zobrazenyHlavni.map(p => vytvorPolozkuHtml(p, q)).join('')}</div>`
+      ? `<div class="food-list">${zobrazenyHlavni.map(p => vytvorPolozkuHtml(p, searchQuery)).join('')}</div>`
       : '';
 
-    if (!soupHtml && !seznamHtml && (q || AKTIVNI_FILTER !== 'all')) {
+    if (!soupHtml && !seznamHtml && (qNorm || AKTIVNI_FILTER !== 'all')) {
       return null;
     }
 
@@ -960,18 +1047,24 @@
     if (obsah === null) return ''; // Restaurace nevyhovuje filtru
 
     const metaInfo = ziskejMetadata(restaurace.restaurace);
-    const q = searchQuery.toLowerCase().trim();
-    const jmenoDisplay = highlightQuery(restaurace.restaurace, q);
+    const jmenoDisplay = highlightQuery(restaurace.restaurace, searchQuery);
 
     const tagsHtml = [];
     if (restaurace.oteviraci_doba) {
-      tagsHtml.push(`<span class="card-tag">🕐 ${restaurace.oteviraci_doba}</span>`);
+      tagsHtml.push(`<span class="card-tag">🕐 ${escapeHtml(restaurace.oteviraci_doba)}</span>`);
     }
-    if (restaurace.adresa) {
-      const gmaps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(restaurace.restaurace + ' ' + restaurace.adresa + ' Brno')}`;
-      tagsHtml.push(`<a href="${gmaps}" target="_blank" rel="noopener noreferrer" class="card-tag address-link" title="Zobrazit na mapě">📍 ${restaurace.adresa}</a>`);
+    const adresa = restaurace.adresa || metaInfo.adresa;
+    if (adresa) {
+      const mapaDotaz = restaurace.restaurace.includes('Fresh Menu')
+        ? 'Fresh Menu Šumavská 15 Brno'
+        : `${restaurace.restaurace} ${adresa} Brno`;
+      const gmaps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapaDotaz)}`;
+      tagsHtml.push(`<a href="${gmaps}" target="_blank" rel="noopener noreferrer" class="card-tag address-link" title="Zobrazit na Google Mapách">📍 ${escapeHtml(adresa)}</a>`);
     }
-    tagsHtml.push(`<span class="card-tag">${metaInfo.kuchyne}</span>`);
+    if (metaInfo.web) {
+      tagsHtml.push(`<a href="${escapeHtml(metaInfo.web)}" target="_blank" rel="noopener noreferrer" class="card-tag web-link" title="Otevřít web restaurace">🌐 Web</a>`);
+    }
+    tagsHtml.push(`<span class="card-tag">${escapeHtml(metaInfo.kuchyne)}</span>`);
 
     return `
       <article class="card">
@@ -1005,7 +1098,10 @@
   let JE_VIKEND = false;
   let ZOBRAZIT_ARCHIV = false;
   let DATA_DATUM = null;
+  let DATA_CAS = null;
   let JSOU_DATA_STARA = false;
+  let POSLEDNI_NACTENI_MS = 0;
+  let POSLEDNI_DEN_ISO = '';
 
   function formatujDatumCz(isoDatum) {
     if (!isoDatum) return '';
@@ -1014,7 +1110,11 @@
     return `${parseInt(casti[2], 10)}. ${parseInt(casti[1], 10)}. ${casti[0]}`;
   }
 
-  function pripojListenerSkrytArchiv() {
+  function dnesniIsoDatum(d = new Date()) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function pripojListeneryBanneru() {
     const btnSkryt = document.getElementById('btn-skryt-archiv');
     if (btnSkryt) {
       btnSkryt.addEventListener('click', () => {
@@ -1022,12 +1122,16 @@
         renderData(searchInput.value);
       });
     }
+    const btnZnovu = document.getElementById('btn-znovu-nacist');
+    if (btnZnovu) {
+      btnZnovu.addEventListener('click', () => nacistMenu(true));
+    }
   }
 
   function renderData(query = '') {
     const karty = document.getElementById('karty');
     const resultsCount = document.getElementById('results-count');
-    const q = query.toLowerCase().trim();
+    const q = query.trim();
 
     // Pokud je víkend a uživatel si nevyžádal páteční archiv ani nevyhledává
     if (JE_VIKEND && !ZOBRAZIT_ARCHIV && !q) {
@@ -1071,7 +1175,10 @@
     } else if (JSOU_DATA_STARA) {
       infoBannerHtml = `
         <div class="stale-banner stale-warning">
-          ⚠️ <strong>Upozornění:</strong> Zobrazena nabídka z ${formatujDatumCz(DATA_DATUM)}. Dnešní meníčka se zatím stahují nebo je podniky ještě nezveřejnily.
+          <div>
+            ⚠️ <strong>Upozornění:</strong> Zobrazena nabídka z ${escapeHtml(formatujDatumCz(DATA_DATUM))}. Dnešní meníčka se zatím stahují nebo je podniky ještě nezveřejnily.
+          </div>
+          <button type="button" class="btn-text-link" id="btn-znovu-nacist">Zkusit znovu</button>
         </div>
       `;
     }
@@ -1080,15 +1187,15 @@
       karty.innerHTML = infoBannerHtml + `
         <div class="no-results">
           <h3>Nebyly nalezeny žádné nabídky</h3>
-          <p>Pro zadaná kritéria a výraz „<strong>${query || AKTIVNI_FILTER}</strong>“ neodpovídá žádné jídlo.</p>
+          <p>Pro zadaná kritéria a výraz „<strong>${escapeHtml(query || AKTIVNI_FILTER)}</strong>“ neodpovídá žádné jídlo.</p>
         </div>`;
       resultsCount.textContent = '0 nalezených restaurací';
-      pripojListenerSkrytArchiv();
+      pripojListeneryBanneru();
       return;
     }
 
     karty.innerHTML = infoBannerHtml + vygenerovaneKarty.join('');
-    pripojListenerSkrytArchiv();
+    pripojListeneryBanneru();
 
     if (JE_VIKEND) {
       resultsCount.textContent = `Páteční archiv · ${vygenerovaneKarty.length} restaurací`;
@@ -1102,6 +1209,7 @@
   // Vyhledávání a reset tlačítko
   const searchInput = document.getElementById('search-input');
   const clearSearchBtn = document.getElementById('clear-search');
+  const refreshBtn = document.getElementById('refresh-btn');
 
   searchInput.addEventListener('input', (e) => {
     const val = e.target.value;
@@ -1116,6 +1224,10 @@
     searchInput.focus();
   });
 
+  if (refreshBtn) {
+    refreshBtn.addEventListener('click', () => nacistMenu(true));
+  }
+
   // Filtrační tlačítka (Pills)
   document.querySelectorAll('.filter-pill').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1126,7 +1238,7 @@
     });
   });
 
-  async function nacistMenu() {
+  async function nacistMenu(jeRucniObnoveni = false) {
     const datumText = document.getElementById('datum-text');
     const heroDenNadpis = document.getElementById('hero-den-nadpis');
     const stav = document.getElementById('stav');
@@ -1136,22 +1248,29 @@
     const denIndex = dnes.getDay(); // 0 = neděle, 6 = sobota
     JE_VIKEND = (denIndex === 0 || denIndex === 6);
     const denNazev = DNY[denIndex];
+    const dnesniIso = dnesniIsoDatum(dnes);
 
     heroDenNadpis.textContent = JE_VIKEND ? `Menu v Brně · ${denNazev} (Víkend)` : `Menu v Brně · ${denNazev}`;
     datumText.textContent = `${denNazev}, ${dnesniDatum()}`;
 
+    if (refreshBtn) refreshBtn.classList.add('loading');
+
     try {
-      const odpoved = await fetch('menu.json');
+      // Cache-buster + cache: 'no-store' zajistí vždy čerstvý menu.json i v iOS PWA
+      const odpoved = await fetch(`menu.json?t=${Date.now()}`, { cache: 'no-store' });
       if (!odpoved.ok) throw new Error(`HTTP ${odpoved.status}`);
       const data = await odpoved.json();
 
       VSECHNA_DATA = data;
-      stav.remove();
+      POSLEDNI_NACTENI_MS = Date.now();
+      POSLEDNI_DEN_ISO = dnesniIso;
+      stav.style.display = 'none';
 
       // Kontrola stáří dat
       const polozkaSDatem = data.find(d => d.datum);
       DATA_DATUM = polozkaSDatem ? polozkaSDatem.datum : null;
-      const dnesniIso = `${dnes.getFullYear()}-${String(dnes.getMonth() + 1).padStart(2, '0')}-${String(dnes.getDate()).padStart(2, '0')}`;
+      const polozkaSCasem = data.find(d => d.aktualizovano);
+      DATA_CAS = polozkaSCasem ? polozkaSCasem.aktualizovano : null;
       JSOU_DATA_STARA = !JE_VIKEND && DATA_DATUM && (DATA_DATUM !== dnesniIso);
 
       const otevreno = data.filter(d => d.dostupne !== false).length;
@@ -1160,16 +1279,32 @@
       } else if (JSOU_DATA_STARA) {
         openCount.textContent = `⚠️ Nabídka z předchozího dne (${formatujDatumCz(DATA_DATUM)})`;
       } else {
-        openCount.textContent = `🟢 ${otevreno} z ${data.length} podniků má dnes menu`;
+        const casText = DATA_CAS ? ` · aktualizováno v ${DATA_CAS}` : '';
+        openCount.textContent = `🟢 ${otevreno} z ${data.length} podniků má dnes menu${casText}`;
       }
 
-      renderData('');
+      renderData(searchInput.value);
     } catch (e) {
-      stav.textContent = 'Menu se nepodařilo načíst ze souboru menu.json.';
+      if (!VSECHNA_DATA.length || jeRucniObnoveni) {
+        stav.style.display = 'block';
+        stav.textContent = 'Menu se nepodařilo načíst ze souboru menu.json.';
+      }
+    } finally {
+      if (refreshBtn) refreshBtn.classList.remove('loading');
     }
   }
 
   nacistMenu();
+
+  // Automatické znovunačtení při návratu do otevřené appky / PWA druhý den nebo po 5 minutách
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    const zmenilSeDen = POSLEDNI_DEN_ISO && POSLEDNI_DEN_ISO !== dnesniIsoDatum();
+    const uplynulo5Min = (Date.now() - POSLEDNI_NACTENI_MS) > 5 * 60 * 1000;
+    if (zmenilSeDen || uplynulo5Min) {
+      nacistMenu(false);
+    }
+  });
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {

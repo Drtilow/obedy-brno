@@ -5,6 +5,24 @@ import os
 import re
 import sys
 import time
+from zoneinfo import ZoneInfo
+
+try:
+    PRAGUE_TZ = ZoneInfo("Europe/Prague")
+except Exception:
+    PRAGUE_TZ = None
+
+
+def ted_cz():
+    """Vrátí aktuální datetime v časové zóně Europe/Prague (i na UTC serverech GitHub Actions)."""
+    if PRAGUE_TZ is not None:
+        return datetime.datetime.now(PRAGUE_TZ)
+    return datetime.datetime.now()
+
+
+def dnes_cz():
+    """Vrátí dnešní datum v časové zóně Europe/Prague."""
+    return ted_cz().date()
 
 try:
     import requests
@@ -129,18 +147,39 @@ def scrape_pizzerie_viva():
     polozky = []
     seznam = blok.find("ul", class_="list-group")
     if seznam:
+        buffer_jidlo = ""
         for li in seznam.find_all("li", class_="list-group-item"):
             nazev_el = li.find("div", class_="menu-item")
-            jidlo = nazev_el.get_text(strip=True) if nazev_el else ""
+            jidlo = nazev_el.get_text(" ", strip=True) if nazev_el else ""
             if not jidlo:
                 continue
-            cena = "v ceně"
             cena_el = li.find("div", class_="menu-item-price")
-            if cena_el:
-                text = cena_el.get_text(strip=True)
-                if text:
-                    cena = text
-            polozky.append({"nazev": jidlo, "cena": cena})
+            cena_text = cena_el.get_text(strip=True) if cena_el else ""
+
+            if not cena_text:
+                je_polevka = (
+                    not buffer_jidlo
+                    and not re.match(r"^\d+[.)]\s*", jidlo)
+                    and (not polozky or re.search(r"pol[eé]vk|kr[eé]m|v[yý]var", jidlo, re.I))
+                )
+                if je_polevka:
+                    polozky.append({"nazev": jidlo, "cena": "v ceně"})
+                else:
+                    sep = " " if buffer_jidlo.endswith((",", "-", "–", "—")) else ", "
+                    buffer_jidlo = f"{buffer_jidlo}{sep}{jidlo}" if buffer_jidlo else jidlo
+            else:
+                if buffer_jidlo:
+                    sep = " " if buffer_jidlo.endswith((",", "-", "–", "—")) else ", "
+                    plny_nazev = f"{buffer_jidlo}{sep}{jidlo}"
+                    buffer_jidlo = ""
+                else:
+                    plny_nazev = jidlo
+                plny_nazev = re.sub(r"^\d+[.)]\s*", "", plny_nazev).strip()
+                polozky.append({"nazev": plny_nazev, "cena": cena_text})
+
+        if buffer_jidlo:
+            plny_nazev = re.sub(r"^\d+[.)]\s*", "", buffer_jidlo).strip()
+            polozky.append({"nazev": plny_nazev, "cena": "v ceně"})
 
     if not polozky:
         return nedostupne(nazev)
@@ -154,7 +193,7 @@ def scrape_sono():
     if html is None:
         return nedostupne(nazev)
 
-    dnesni_den = datetime.date.today().weekday()  # 0 = Pondělí, 4 = Pátek
+    dnesni_den = dnes_cz().weekday()  # 0 = Pondělí, 4 = Pátek
     if dnesni_den > 4:
         return nedostupne(nazev)
 
@@ -312,7 +351,7 @@ def scrape_u_primu():
     obrazek_url = None
     for img in soup.find_all("img"):
         src = img.get("src", "")
-        if "menu" in src.lower() and re.search(r"\.jpe?g", src.lower()):
+        if "menu" in src.lower() and re.search(r"\.(?:jpe?g|png|webp)", src.lower()):
             obrazek_url = src
             break
 
@@ -324,7 +363,7 @@ def scrape_u_primu():
     # Fallback, kdyby OCR selhalo nebo nebylo spolehlivé.
     obrazek_zaznam = {"restaurace": nazev, "dostupne": True, "typ": "obrazek", "obrazek_url": obrazek_url}
 
-    weekday = datetime.date.today().weekday()  # 0 = Pondělí ... 6 = Neděle
+    weekday = dnes_cz().weekday()  # 0 = Pondělí ... 6 = Neděle
     if weekday > 4:
         return nedostupne(nazev)
 
@@ -334,6 +373,12 @@ def scrape_u_primu():
 
     try:
         obrazek = Image.open(io.BytesIO(obrazek_response.content))
+        # PNG obrázky s průhledností převedeme na bílé pozadí, jinak alfa zčerná a zničí OCR.
+        if obrazek.mode in ("RGBA", "LA") or (obrazek.mode == "P" and "transparency" in obrazek.info):
+            rgba = obrazek.convert("RGBA")
+            pozadi = Image.new("RGB", rgba.size, (255, 255, 255))
+            pozadi.paste(rgba, mask=rgba.split()[-1])
+            obrazek = pozadi
         # Černobílý převod + 2× zvětšení + zaostření výrazně zlepšuje přesnost
         # OCR (ověřeno na reálném menu) oproti předání barevné fotky přímo.
         obrazek_ocr = (
@@ -349,15 +394,15 @@ def scrape_u_primu():
         return obrazek_zaznam
 
     # Bezpečnostní kontrola: index podle dne v týdnu je spolehlivý jen tehdy,
-    # když OCR najde přesně 5 "Polévka" (5 dní).
+    # když OCR najde přesně 5 "Polévka" (5 dní). Při selhání zobrazíme obrázek.
     polevky = [r for r in radky if PRIMU_POLEVKA_REGEX.search(r["text"])]
 
     if len(polevky) != 5:
         print(
             f"  [{nazev}] OCR rozpoznávání není spolehlivé, nenalezeno přesně 5 "
-            f"řádků s polévkou (nalezeno {len(polevky)})."
+            f"řádků s polévkou (nalezeno {len(polevky)}) — zobrazuji obrázek."
         )
-        return nedostupne(nazev, "Dnešní menu ještě není k dispozici")
+        return obrazek_zaznam
 
     dnesni_polevka = polevky[weekday]
     dalsi_top = polevky[weekday + 1]["top"] if weekday + 1 < len(polevky) else float("inf")
@@ -368,12 +413,9 @@ def scrape_u_primu():
     blok = [r for r in radky if dnesni_polevka["top"] < r["top"] < dalsi_top]
 
     polozky_radky = [r for r in blok if PRIMU_POLOZKA_REGEX.match(r["text"])]
-    if len(polozky_radky) != 4:
-        print(
-            f"  [{nazev}] OCR rozpoznávání není spolehlivé, pro dnešní den nalezeno "
-            f"{len(polozky_radky)}/4 číslovaných položek."
-        )
-        return nedostupne(nazev, "Dnešní menu se nepodařilo přečíst")
+    if not polozky_radky:
+        print(f"  [{nazev}] OCR pro dnešní den nenašlo číslované položky — zobrazuji obrázek.")
+        return obrazek_zaznam
 
     ceny_radky = []
     for r in blok:
@@ -386,8 +428,8 @@ def scrape_u_primu():
         text_polozky = PRIMU_POLOZKA_REGEX.match(r["text"]).group(1).strip()
         jidlo, cena = _primu_spar_cenu(text_polozky, r["top"], r["bottom"], ceny_radky)
         if not jidlo or not cena:
-            print(f"  [{nazev}] Cenu se nepodařilo spárovat s položkou: {text_polozky!r}")
-            return nedostupne(nazev, "Dnešní menu se nepodařilo přečíst")
+            print(f"  [{nazev}] Cenu se nepodařilo spárovat s položkou: {text_polozky!r} — zobrazuji obrázek.")
+            return obrazek_zaznam
         polozky.append({"nazev": jidlo, "cena": f"{cena} Kč"})
 
     return {"restaurace": nazev, "dostupne": True, "polozky": polozky}
@@ -442,7 +484,7 @@ def scrape_u_nemilosrdnych_bratri():
         print(f"  [{nazev}] PDF neobsahuje žádný text ({pdf_url}).")
         return nedostupne(nazev)
 
-    dnes = DNY_V_TYDNU[datetime.date.today().weekday()]
+    dnes = DNY_V_TYDNU[dnes_cz().weekday()]
 
     radky = [r.strip() for r in text.splitlines()]
     dny_v_pdf = [(i, m.group(1)) for i, r in enumerate(radky) if (m := DEN_REGEX.match(r))]
@@ -485,7 +527,7 @@ def scrape_u_nemilosrdnych_bratri():
 
 
 FRESH_POLEVKA_REGEX = re.compile(r"^Pol[eé]vka\s*:\s*(.+)$", re.IGNORECASE)
-FRESH_POLOZKA_REGEX = re.compile(r"^\s*[1-5][.)]\s*(.+)$")
+FRESH_POLOZKA_REGEX = re.compile(r"^\s*[1-9][.)]\s*(.+)$")
 FRESH_CENA_REGEX = re.compile(r"(\d+)\s*K[cč]\s*$", re.IGNORECASE)
 
 
@@ -534,7 +576,7 @@ def scrape_fresh_menu():
         print(f"  [{nazev}] PDF neobsahuje žádný text ({pdf_url}).")
         return nedostupne(nazev)
 
-    dnes = DNY_V_TYDNU[datetime.date.today().weekday()]
+    dnes = DNY_V_TYDNU[dnes_cz().weekday()]
 
     radky = [r.strip() for r in text.splitlines()]
     dny_v_pdf = [(i, m.group(1)) for i, r in enumerate(radky) if (m := DEN_REGEX.match(r))]
@@ -564,13 +606,14 @@ def scrape_fresh_menu():
         if jidlo and cena:
             polozky.append({"nazev": jidlo, "cena": f"{cena} Kč"})
 
-    # Očekáváme polévku + přesně 5 číslovaných jídel.
-    if len(polozky) != 6:
-        print(
-            f"  [{nazev}] Parsování PDF není spolehlivé, pro den '{dnes}' nalezeno "
-            f"{max(len(polozky) - 1, 0)}/5 položek s cenou."
-        )
+    if not polozky:
+        print(f"  [{nazev}] Pro den '{dnes}' nebyly nalezeny žádné položky.")
         return nedostupne(nazev)
+
+    if len(polozky) < 6:
+        print(
+            f"  [{nazev}] Upozornění: pro den '{dnes}' nalezeno jen {len(polozky)} položek (méně než obvyklých 6), zobrazuji co je k dispozici."
+        )
 
     return {"restaurace": nazev, "dostupne": True, "polozky": polozky}
 
@@ -589,7 +632,7 @@ def scrape_u_drevaka():
         return nedostupne(nazev)
 
     soup = BeautifulSoup(html, "html.parser")
-    dnes = DNY_V_TYDNU[datetime.date.today().weekday()]
+    dnes = DNY_V_TYDNU[dnes_cz().weekday()]
 
     polozky = None
     aktualni_den = None
@@ -611,7 +654,7 @@ def scrape_u_drevaka():
         cena_m = DREVAK_CENA_REGEX.search(obsah)
         if not cena_m:
             continue
-        polozky.append({"nazev": obsah[: cena_m.start()].strip(), "cena": cena_m.group(1)})
+        polozky.append({"nazev": obsah[: cena_m.start()].strip(), "cena": f"{cena_m.group(1)} Kč"})
 
     if not polozky:
         print(f"  [{nazev}] Sekce pro den '{dnes}' nenalezena nebo je prázdná.")
@@ -629,7 +672,7 @@ def scrape_plzensky_dvur():
         if html is None:
             return nedostupne(nazev)
 
-    dnesni_den = datetime.date.today().weekday()  # 0 = Pondělí, 4 = Pátek
+    dnesni_den = dnes_cz().weekday()  # 0 = Pondělí, 4 = Pátek
     if dnesni_den > 4:
         return nedostupne(nazev)
 
@@ -708,35 +751,92 @@ def scrape_plzensky_dvur():
 
 # --- Hlavní běh ---
 
-scrapery = [
-    scrape_korzar,
-    scrape_pizzerie_viva,
-    scrape_sono,
-    scrape_fresh_menu,
-    scrape_plzensky_dvur,
-    scrape_u_nemilosrdnych_bratri,
-    scrape_u_primu,
-    scrape_u_drevaka,
+SCRAPERY = [
+    ("Korzar", scrape_korzar),
+    ("Pizzerie VIVA", scrape_pizzerie_viva),
+    ("SONO Grill & Bar", scrape_sono),
+    ("Fresh Menu (Šumavská/Veveří)", scrape_fresh_menu),
+    ("Plzeňský dvůr", scrape_plzensky_dvur),
+    ("U Nemilosrdných Bratří", scrape_u_nemilosrdnych_bratri),
+    ("U Primů", scrape_u_primu),
+    ("U Dřeváka Beer&Grill", scrape_u_drevaka),
 ]
-vysledky = []
 
-dnes_iso = datetime.date.today().isoformat()
 
-for scraper in scrapery:
-    vysledek = scraper()
-    vysledek["datum"] = dnes_iso
-    vysledky.append(vysledek)
+def _nacist_existujici_menu(cesta="menu.json"):
+    """Načte předchozí menu.json jako mapu {restaurace: zaznam} pro případ ochrany dnešních dat."""
+    if not os.path.exists(cesta):
+        return {}
+    try:
+        with open(cesta, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        if isinstance(data, list):
+            return {r["restaurace"]: r for r in data if isinstance(r, dict) and "restaurace" in r}
+    except Exception:
+        pass
+    return {}
 
-with open("menu.json", "w", encoding="utf-8") as f:
-    json.dump(vysledky, f, ensure_ascii=False, indent=2)
 
-print("\n--- Souhrn ---")
-for v in vysledky:
-    if v["dostupne"]:
-        if v.get("typ") == "obrazek":
-            print(f"{v['restaurace']}: obrázek menu nalezen — {v['obrazek_url']}")
+def main():
+    ted = ted_cz()
+    dnes_iso = ted.date().isoformat()
+    cas_aktualizace = ted.strftime("%H:%M")
+
+    existujici = _nacist_existujici_menu("menu.json")
+    vysledky = []
+
+    for nazev, scraper in SCRAPERY:
+        try:
+            vysledek = scraper()
+        except Exception as e:
+            print(f"  [{nazev}] Neočekávaná chyba scraperu: {e}")
+            vysledek = nedostupne(nazev)
+
+        vysledek["datum"] = dnes_iso
+        vysledek["aktualizovano"] = cas_aktualizace
+
+        # Pojistka: pokud dnešní menu už bylo úspěšně staženo dříve dnes a nový běh
+        # selhal (např. krátký výpadek nebo zpožděný večerní běh), ponecháme platná dnešní data.
+        predchozi = existujici.get(vysledek.get("restaurace", nazev))
+        if predchozi and predchozi.get("datum") == dnes_iso:
+            nove_nedostupne = predchozi.get("dostupne") and not vysledek.get("dostupne")
+            nove_jen_obrazek = (
+                predchozi.get("dostupne")
+                and vysledek.get("typ") == "obrazek"
+                and predchozi.get("polozky")
+            )
+            if nove_nedostupne or nove_jen_obrazek:
+                print(
+                    f"  [{nazev}] Ponechávám dřívější úspěšně stažené dnešní menu "
+                    f"(z {predchozi.get('aktualizovano', '?')})."
+                )
+                vysledek = predchozi
+            else:
+                # Pokud se dnešní obsah restaurace vůbec nezměnil, ponecháme původní čas
+                # aktualizace, aby záložní běhy negenerovaly prázdné commity v gitu.
+                stejny_obsah = all(
+                    vysledek.get(k) == predchozi.get(k)
+                    for k in ("dostupne", "duvod", "typ", "obrazek_url", "polozky")
+                )
+                if stejny_obsah and predchozi.get("aktualizovano"):
+                    vysledek["aktualizovano"] = predchozi["aktualizovano"]
+
+        vysledky.append(vysledek)
+
+    with open("menu.json", "w", encoding="utf-8") as f:
+        json.dump(vysledky, f, ensure_ascii=False, indent=2)
+
+    print(f"\n--- Souhrn ({dnes_iso} {cas_aktualizace} CET/CEST) ---")
+    for v in vysledky:
+        if v["dostupne"]:
+            if v.get("typ") == "obrazek":
+                print(f"{v['restaurace']}: obrázek menu nalezen — {v['obrazek_url']}")
+            else:
+                pocet = len(v.get("polozky", []))
+                print(f"{v['restaurace']}: nalezeno {pocet} položek")
         else:
-            pocet = len(v.get("polozky", []))
-            print(f"{v['restaurace']}: nalezeno {pocet} položek")
-    else:
-        print(f"{v['restaurace']}: {v['duvod']}")
+            print(f"{v['restaurace']}: {v['duvod']}")
+
+
+if __name__ == "__main__":
+    main()

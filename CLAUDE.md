@@ -109,6 +109,24 @@ Stránka běží na GitHub Pages pod vlastní doménou (`CNAME` → `obedy.ondre
 
 ## Historie změn a optimalizací (CHANGELOG)
 
+### 10. prosince 2026 — Spolehlivost načítání nového dne, oprava scraperů a vylepšení frontendu
+
+#### 1. Řešení zpoždění GitHub Actions a časové zóny
+- **Příčina:** Vestavěný `on.schedule` cron na GitHub Actions i po posunu na liché minuty nabíral zpoždění 12–20 hodin (běhy pro 06:23 UTC běžely až mezi 19:00–22:00 SEČ).
+- **Opravy:**
+  - Do `.github/workflows/update-menu.yml` přidána `concurrency` skupina (`update-menu`), české datum v commit message (`TZ=Europe/Prague`) a příprava pro primární spouštění přes externí `workflow_dispatch` (např. cron-job.org).
+  - `scrape_menu.py` nově používá `ZoneInfo("Europe/Prague")`, ukládá čas stažení (`aktualizovano`), chrání už úspěšně stažená dnešní data proti přepsání případnou chybou a negeneruje zbytečné commity při nezměněném obsahu.
+
+#### 2. Opravy scraperů (`scrape_menu.py`)
+- **U Primů:** Rozšířeno hledání obrázku o `.png` a `.webp`, oprava průhledného PNG pozadí před OCR a funkční fallback na zobrazení samotného obrázku při selhání OCR.
+- **Pizzerie VIVA:** Sloučení vícelinkových položek bez ceny s následujícím řádkem a odstranění duplicitního číslování (`1. `).
+- **Fresh Menu:** Zrušena přísná kontrola `len(polozky) != 6` (zobrazí i neúplnou nabídku).
+- **Odolnost:** Každý scraper běží izolovaně v `try/except`, hlavní běh je v `if __name__ == "__main__":`.
+
+#### 3. Frontend a PWA (`index.html`, `sw.js`)
+- **Čerstvost dat:** `fetch('menu.json?t=...', { cache: 'no-store' })`, Service Worker aktualizován na `menu-v-brne-v3` (obchází HTTP cache pro `menu.json` a ukládá jen `response.ok`), přidáno tlačítko **Obnovit** a automatické znovunačtení při návratu do otevřené aplikace (`visibilitychange`).
+- **Vyhledávání a UI:** Vyhledávání bez diakritiky (včetně zvýrazňování shody), HTML escapování externích textů, rozšířená detekce štítku `BEZ LEPKU` (`Bezlepkový` + `BL`), zobrazení času aktualizace a doplnění adres s odkazy na Google Mapy i weby restaurací.
+
 ### 16. listopadu 2026 — Oprava zpoždění stahování, víkendový režim a kontrola stáří dat
 
 #### 1. Problém s ranním stahováním (GitHub Actions Delay)
