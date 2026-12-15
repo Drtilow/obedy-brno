@@ -129,10 +129,6 @@
     "dostupne": true,
     "polozky": [
       {
-        "nazev": "Polévka dle denní nabídky",
-        "cena": "v ceně"
-      },
-      {
         "nazev": "Krémová rybí polévka",
         "cena": "v ceně"
       },
@@ -150,7 +146,7 @@
       }
     ],
     "datum": "2026-12-15",
-    "aktualizovano": "03:01"
+    "aktualizovano": "05:02"
   },
   {
     "restaurace": "U Nemilosrdných Bratří",
