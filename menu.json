@@ -4,211 +4,204 @@
     "dostupne": true,
     "polozky": [
       {
-        "nazev": "Hrstková s uzeninou",
+        "nazev": "Kulajda s vejcem a bramborem",
         "cena": "v ceně"
       },
       {
-        "nazev": "Česnekové řízečky z vepřové panenky, bramborový salát",
-        "cena": "189 Kč"
+        "nazev": "Hrachová kaše, cigáro, Volské oko, cibulka, okurek, opečený chleba Brno",
+        "cena": "179 Kč"
       },
       {
-        "nazev": "Bezlepkové-Hovězí stroganoff, žampióny, jasmínová rýže",
+        "nazev": "Hovězí smash burger, slanina, čedar, pickles, hranolky",
+        "cena": "219 Kč"
+      },
+      {
+        "nazev": "Tagliatelle, pistáciové pesto, kuřecí prso, burrata",
         "cena": "199 Kč"
       },
       {
-        "nazev": "Knedlíky plněné uzeným masem, kysané medové zelí, restovaná cibule na sádle",
-        "cena": "189 Kč"
+        "nazev": "Bezlepkové-italské risotto, grilovaná zelenina, kuřecí prso, parmazán",
+        "cena": "199 Kč"
       },
       {
-        "nazev": "1/4 Pečená kachna, čerstvé červené zelí, silný výpek, Vídeňská cibulka, restované bramborové šulánky na sádle",
-        "cena": "259 Kč"
-      },
-      {
-        "nazev": "Bezlepkové-Hovězí Rump Steak (Argentina), parmazánové hranolky, lanýžová majonéza",
-        "cena": "259 Kč"
+        "nazev": "Smažená gouda na přepuštěném másle, vařený brambor s máslem a petrželí, domácí tatarka",
+        "cena": "219 Kč"
       }
     ],
-    "datum": "2026-12-18",
-    "aktualizovano": "08:38"
+    "datum": "2026-12-21",
+    "aktualizovano": "16:40"
   },
   {
     "restaurace": "Pizzerie VIVA",
     "dostupne": true,
-    "den": "pátek",
-    "datum": "2026-12-18",
+    "den": "pondělí",
+    "datum": "2026-12-21",
     "polozky": [
       {
-        "nazev": "polévka kulajda",
+        "nazev": "polévka rajčatová s rýží",
         "cena": "v ceně"
       },
       {
-        "nazev": "smažený sekaný řízek se sýrem, bramborová kaše, naše čalamáda",
+        "nazev": "grilovaná panenka, pepřová omáčka, šťouchané brambory",
+        "cena": "192,-"
+      },
+      {
+        "nazev": "indické kuře „TIKKI MASALA“, jasmínová rýže, jarní cibulka",
         "cena": "187,-"
       },
       {
-        "nazev": "houbový KUBA, uzená krkovička, kyselé okurky, smažená cibulka, náš kváskový chléb",
-        "cena": "187,-"
-      },
-      {
-        "nazev": "spaghetti BOLOGNESE, gran moravia",
+        "nazev": "čerstvá pasta – sýrová omáčka, roastbeef, smažená cibulka, pažitka",
         "cena": "195,-"
       },
       {
-        "nazev": "pizza – sugo, mozzarella, šunka, rukola, gran moravia",
+        "nazev": "pizza – sugo, mozzarella, slanina, vejce, červená cibule, chilli",
         "cena": "195,-"
       },
       {
-        "nazev": "naše čokoládové BUCHTIČKY s vanilkovým krémem, višně se skořicí",
+        "nazev": "FRITTATA s indickým nádechem – vejce, mangové chutney, baby špenát, cheddar, jogurt",
         "cena": "187,-"
       },
       {
-        "nazev": "vánoční WALDORFSKÝ salát s kuřetem a granátovým jablkem",
-        "cena": "198,-"
+        "nazev": "CAESAR salát – krevety, cherry rajčata, římské listy, ancho dresink, krutony",
+        "cena": "219,-"
       }
     ],
-    "aktualizovano": "08:38"
+    "aktualizovano": "16:40"
   },
   {
     "restaurace": "SONO Grill & Bar",
-    "dostupne": false,
-    "duvod": "Kuchyně je dnes zavřená",
-    "datum": "2026-12-18",
-    "aktualizovano": "08:38"
+    "dostupne": true,
+    "polozky": [
+      {
+        "nazev": "Koprová polévka, vejce, bylinkový olej (3,7)",
+        "cena": "55 Kč"
+      },
+      {
+        "nazev": "Masové kuličky, mátový hrášek, bramborová kaše, brusinky (1,3,7)",
+        "cena": "185 Kč"
+      },
+      {
+        "nazev": "Trhané vepřové, čedarová omáčka, uzená bbq omáčka, pepřová majonéza, pečené brambory (3,7,10)",
+        "cena": "210 Kč"
+      },
+      {
+        "nazev": "Špenátové lasagne, bešamel, grana padano (1,3,7)",
+        "cena": "195 Kč"
+      }
+    ],
+    "datum": "2026-12-21",
+    "aktualizovano": "16:40"
   },
   {
     "restaurace": "Fresh Menu (Šumavská/Veveří)",
     "dostupne": true,
     "polozky": [
       {
-        "nazev": "Frankfurtská (1,7)",
+        "nazev": "Pórková s bramborem (1,7)",
         "cena": "v ceně"
       },
       {
-        "nazev": "350g Papriky plněné kuskusem se zeleninou a sýrem, rajčatová salsa (1,7,9)",
+        "nazev": "200g Smažený květák, vařené brambory, domácí tatarská omáčka (1,3,7,10)",
         "cena": "139 Kč"
       },
       {
-        "nazev": "120g Smažený kuřecí řízek, vařené brambory s máslem, obloha (1,3,7,9)",
+        "nazev": "120g Kuřecí prsíčko se sýrovou omáčkou, vařené těstoviny (1,3,7)",
         "cena": "139 Kč"
       },
       {
-        "nazev": "150g Zbojnický vepřový špíz, dušená rýže (-) BL",
+        "nazev": "150g Vepřová pečeně po cikánsku, dušená rýže (-) BL",
         "cena": "149 Kč"
       },
       {
-        "nazev": "120g Hovězí nudličky se zázvorem a chilli, tagliatelle (1,3,6)",
+        "nazev": "150g Pečená kuřecí roláda, zeleninový kuskus (1,3,7,9,10)",
         "cena": "149 Kč"
       },
       {
-        "nazev": "350g Grilovaná mozzarella v parmské šunce, pečivo (1,3,6,7,10,11)",
+        "nazev": "350g Těstovinový salát s tuňákem a vejcem, zelenina (1,3,4,7,10)",
         "cena": "149 Kč"
       }
     ],
-    "datum": "2026-12-18",
-    "aktualizovano": "08:38"
+    "datum": "2026-12-21",
+    "aktualizovano": "16:40"
   },
   {
     "restaurace": "Plzeňský dvůr",
     "dostupne": true,
     "polozky": [
       {
-        "nazev": "Hovězí vývar s hráškem a rýží",
+        "nazev": "Polévka: Bramboračka",
         "cena": "v ceně"
       },
       {
-        "nazev": "150g Kančí kýta se šípkovou omáčkou, karlovarský knedlík",
+        "nazev": "150g Přírodní kuřecí závitek se slaninou a nivou, bramborové hranolky",
         "cena": "179 Kč"
       },
       {
-        "nazev": "300g Šulánky s mákem a povidlovou omáčkou",
-        "cena": "159 Kč"
-      },
-      {
-        "nazev": "150g Vepřový vrabec s dušeným zelím, bramborové knedlíky",
+        "nazev": "150g Znojemská hovězí pečeně, dušená rýže",
         "cena": "159 Kč"
       }
     ],
-    "datum": "2026-12-18",
-    "aktualizovano": "08:38"
+    "datum": "2026-12-21",
+    "aktualizovano": "16:40"
   },
   {
     "restaurace": "U Nemilosrdných Bratří",
     "dostupne": true,
     "polozky": [
       {
-        "nazev": "0,2 l Polévka z hlívy ústřičné",
+        "nazev": "0,2 l Hovězí vývar s játrovými knedlíčky",
         "cena": "v ceně"
       },
       {
-        "nazev": "150 g Wrap s kuřecím masem a zeleninou, hranolky",
+        "nazev": "250 g Těstovinový salát se zeleninou a kuřecím masem",
+        "cena": "189,-"
+      },
+      {
+        "nazev": "150 g Kuřecí steak, hranolky, sýrová omáčka",
         "cena": "199,-"
       },
       {
         "nazev": "200 g Vepřové trhané, americké brambory, salátek",
         "cena": "199,-"
-      },
-      {
-        "nazev": "Na co se těšit tento víkend 19. - 20. 12. Pečené vepřové koleno s kostí Kuře na paprice, kynutý knedlík",
-        "cena": "199,-"
       }
     ],
-    "datum": "2026-12-18",
-    "aktualizovano": "08:38"
+    "datum": "2026-12-21",
+    "aktualizovano": "16:40"
   },
   {
     "restaurace": "U Primů",
     "dostupne": true,
-    "polozky": [
-      {
-        "nazev": "Hovězí vývar s nudlemi (a.9.)",
-        "cena": "v ceně"
-      },
-      {
-        "nazev": "Pikantní kuřecí nudličky ( paprika, cibule, rajčata, feferonky), dušená rýže (a.1.)",
-        "cena": "154 Kč"
-      },
-      {
-        "nazev": "Koprová omáčka, vepřový špalík, vařené vejce, houskový knedlík (a. 1.3.7.)",
-        "cena": "154 Kč"
-      },
-      {
-        "nazev": "Grilovaná kuřecí prsíčka s broskví a sýrem, hranolky, tatarka (a.1.)",
-        "cena": "159 Kč"
-      },
-      {
-        "nazev": "Smažené česnekové řízečky, bramborový salát s majonézou (a.1.3.7.10.)",
-        "cena": "159 Kč"
-      }
-    ],
-    "datum": "2026-12-18",
-    "aktualizovano": "08:38"
+    "typ": "obrazek",
+    "obrazek_url": "https://51ab6989b2.clvaw-cdnwnd.com/4fe39dd732ead9f425e69d5232108926/200001120-a3023a3025/menu%2021.-25.12.%20.jpeg?ph=51ab6989b2",
+    "datum": "2026-12-21",
+    "aktualizovano": "16:40"
   },
   {
     "restaurace": "U Dřeváka Beer&Grill",
     "dostupne": true,
     "polozky": [
       {
-        "nazev": "Hráškový krém",
+        "nazev": "Hovězí vývar s nudlemi a zeleninou",
         "cena": "v ceně"
       },
       {
-        "nazev": "Plněný paprikový lusk s rajskou omáčkou, houskové knedlíky",
+        "nazev": "Lasagne Quattro Formaggi (Grilovaná kuřecí prsíčka, sýrová omáčka ze čtyř druhů sýru, bešamel) salátek",
         "cena": "174 Kč"
       },
       {
-        "nazev": "Variace smažených sýrů, vařené brambory s pažitkou, salátek a tatarská omáčka",
-        "cena": "174 Kč"
-      },
-      {
-        "nazev": "Philly Cheese Bowl (hovězí maso, teplá cheddarová omáčka, grilovaná bíla cibule, grilovaná paprika, chipotle mayo), hranolky a dresink",
+        "nazev": "Hovězí svíčková, redukce z brusinek, citron a houskový knedlík",
         "cena": "214 Kč"
       },
       {
-        "nazev": "Kuřecí steak \"Caprese\" (Zapečený mozzarelou, rajčaty a bazalkou) americké brambory, česnekový dip",
+        "nazev": "Chicken & Cheese Wrap (Grilované kuřecí prsíčka, cheddar, slanina, ledový salát, limetková mayo) hranolky a dresink",
+        "cena": "184 Kč"
+      },
+      {
+        "nazev": "Grilovaná vepřová kotleta s krémovou žampionovou omáčkou a pečené slaninové brambory, salátek",
         "cena": "184 Kč"
       }
     ],
-    "datum": "2026-12-18",
-    "aktualizovano": "08:38"
+    "datum": "2026-12-21",
+    "aktualizovano": "16:40"
   }
 ]
