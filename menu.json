@@ -4,20 +4,20 @@
     "dostupne": true,
     "polozky": [
       {
-        "nazev": "Kulajda s vejcem a bramborem",
+        "nazev": "Česnekový krém, chlebový kruton",
         "cena": "v ceně"
       },
       {
-        "nazev": "Hrachová kaše, cigáro, Volské oko, cibulka, okurek, opečený chleba Brno",
-        "cena": "179 Kč"
-      },
-      {
-        "nazev": "Hovězí smash burger, slanina, čedar, pickles, hranolky",
-        "cena": "219 Kč"
-      },
-      {
-        "nazev": "Tagliatelle, pistáciové pesto, kuřecí prso, burrata",
+        "nazev": "Qurrito, kuřecí maso, směs sýrů, guacamole, zakysaná smetana, hranolky",
         "cena": "199 Kč"
+      },
+      {
+        "nazev": "Hovězí Vídeňská roštěná, demi glace, ,Vídeňská cibulka, hranolky, domácí tatarka",
+        "cena": "259 Kč"
+      },
+      {
+        "nazev": "Vepřový flamendr s čerstvou zeleninou, domácí bramboráčky",
+        "cena": "189 Kč"
       },
       {
         "nazev": "Bezlepkové-italské risotto, grilovaná zelenina, kuřecí prso, parmazán",
@@ -28,37 +28,37 @@
         "cena": "219 Kč"
       }
     ],
-    "datum": "2026-12-21",
-    "aktualizovano": "16:40"
+    "datum": "2026-12-22",
+    "aktualizovano": "15:15"
   },
   {
     "restaurace": "Pizzerie VIVA",
     "dostupne": true,
-    "den": "pondělí",
-    "datum": "2026-12-21",
+    "den": "úterý",
+    "datum": "2026-12-22",
     "polozky": [
       {
-        "nazev": "polévka rajčatová s rýží",
+        "nazev": "polévka zeleninová",
         "cena": "v ceně"
       },
       {
-        "nazev": "grilovaná panenka, pepřová omáčka, šťouchané brambory",
+        "nazev": "kuřecí prsa na grilu, sázené vejce, avocado mayo, smažené brambory",
         "cena": "192,-"
       },
       {
-        "nazev": "indické kuře „TIKKI MASALA“, jasmínová rýže, jarní cibulka",
+        "nazev": "WRAP s grilovanou pancettou, mango salsa s chilli, salátek",
         "cena": "187,-"
       },
       {
-        "nazev": "čerstvá pasta – sýrová omáčka, roastbeef, smažená cibulka, pažitka",
-        "cena": "195,-"
+        "nazev": "risotto – smetana, pečený květák, prosciutto crudo, gran moravia",
+        "cena": "198,-"
       },
       {
-        "nazev": "pizza – sugo, mozzarella, slanina, vejce, červená cibule, chilli",
-        "cena": "195,-"
+        "nazev": "tataráček z lososa s křupavou bruschettou",
+        "cena": "225,-"
       },
       {
-        "nazev": "FRITTATA s indickým nádechem – vejce, mangové chutney, baby špenát, cheddar, jogurt",
+        "nazev": "TERECKÁ vejce, jogurt, slaný sýr, chilli olej, kopr, naše pečivo",
         "cena": "187,-"
       },
       {
@@ -66,54 +66,50 @@
         "cena": "219,-"
       }
     ],
-    "aktualizovano": "16:40"
+    "aktualizovano": "15:15"
   },
   {
     "restaurace": "SONO Grill & Bar",
     "dostupne": true,
     "polozky": [
       {
-        "nazev": "Koprová polévka, vejce, bylinkový olej (3,7)",
-        "cena": "55 Kč"
+        "nazev": "Ceasar salát, kuřecí maso, ančovičkový dresink, grana padano (1,3,7)",
+        "cena": "195 Kč"
       },
       {
-        "nazev": "Masové kuličky, mátový hrášek, bramborová kaše, brusinky (1,3,7)",
-        "cena": "185 Kč"
-      },
-      {
-        "nazev": "Trhané vepřové, čedarová omáčka, uzená bbq omáčka, pepřová majonéza, pečené brambory (3,7,10)",
+        "nazev": "Quesadilla s vepřovým masem, cheddar, bbq, zakysaná smetana (6,7)",
         "cena": "210 Kč"
       },
       {
-        "nazev": "Špenátové lasagne, bešamel, grana padano (1,3,7)",
-        "cena": "195 Kč"
+        "nazev": "Konfitované kachní prso, červené zelí s povidly, bylinkové špecle (1,3,7,10)",
+        "cena": "230 Kč"
       }
     ],
-    "datum": "2026-12-21",
-    "aktualizovano": "16:40"
+    "datum": "2026-12-22",
+    "aktualizovano": "15:15"
   },
   {
     "restaurace": "Fresh Menu (Šumavská/Veveří)",
     "dostupne": true,
     "polozky": [
       {
-        "nazev": "Pórková s bramborem (1,7)",
+        "nazev": "Hrstková (1,7,9)",
         "cena": "v ceně"
       },
       {
-        "nazev": "200g Smažený květák, vařené brambory, domácí tatarská omáčka (1,3,7,10)",
+        "nazev": "350g Špagety s tomatovou omáčkou a parmazánem (1,3,7)",
         "cena": "139 Kč"
       },
       {
-        "nazev": "120g Kuřecí prsíčko se sýrovou omáčkou, vařené těstoviny (1,3,7)",
+        "nazev": "350g Houbový kuba s uzeným masem, chléb (1,7)",
         "cena": "139 Kč"
       },
       {
-        "nazev": "150g Vepřová pečeně po cikánsku, dušená rýže (-) BL",
+        "nazev": "150g Kuřecí nudličky po čínsku, dušená rýže (1,6)",
         "cena": "149 Kč"
       },
       {
-        "nazev": "150g Pečená kuřecí roláda, zeleninový kuskus (1,3,7,9,10)",
+        "nazev": "150g Pečená vepřová krkovička, bramborová kaše, okurek (7) BL",
         "cena": "149 Kč"
       },
       {
@@ -121,15 +117,15 @@
         "cena": "149 Kč"
       }
     ],
-    "datum": "2026-12-21",
-    "aktualizovano": "16:40"
+    "datum": "2026-12-22",
+    "aktualizovano": "15:15"
   },
   {
     "restaurace": "Plzeňský dvůr",
     "dostupne": true,
     "polozky": [
       {
-        "nazev": "Polévka: Bramboračka",
+        "nazev": "Kmínová polévka",
         "cena": "v ceně"
       },
       {
@@ -137,71 +133,67 @@
         "cena": "179 Kč"
       },
       {
-        "nazev": "150g Znojemská hovězí pečeně, dušená rýže",
+        "nazev": "150g Čevabčiči, vařené brambory, hořčice, cibulka",
         "cena": "159 Kč"
       }
     ],
-    "datum": "2026-12-21",
-    "aktualizovano": "16:40"
+    "datum": "2026-12-22",
+    "aktualizovano": "15:15"
   },
   {
     "restaurace": "U Nemilosrdných Bratří",
     "dostupne": true,
     "polozky": [
       {
-        "nazev": "0,2 l Hovězí vývar s játrovými knedlíčky",
+        "nazev": "0,2l Hráškový krém",
         "cena": "v ceně"
       },
       {
-        "nazev": "250 g Těstovinový salát se zeleninou a kuřecím masem",
+        "nazev": "150 g Zapékané brambory s uzeninou, Maďarská čalamáda",
         "cena": "189,-"
       },
       {
-        "nazev": "150 g Kuřecí steak, hranolky, sýrová omáčka",
-        "cena": "199,-"
-      },
-      {
-        "nazev": "200 g Vepřové trhané, americké brambory, salátek",
+        "nazev": "150 g Kuřecí plátek v bramboráku, salát coleslaw",
         "cena": "199,-"
       }
     ],
-    "datum": "2026-12-21",
-    "aktualizovano": "16:40"
+    "datum": "2026-12-22",
+    "aktualizovano": "15:15"
   },
   {
     "restaurace": "U Primů",
     "dostupne": true,
     "typ": "obrazek",
     "obrazek_url": "https://51ab6989b2.clvaw-cdnwnd.com/4fe39dd732ead9f425e69d5232108926/200001120-a3023a3025/menu%2021.-25.12.%20.jpeg?ph=51ab6989b2",
-    "datum": "2026-12-21",
-    "aktualizovano": "16:40"
+    "datum": "2026-12-22",
+    "aktualizovano": "15:15"
   },
   {
     "restaurace": "U Dřeváka Beer&Grill",
     "dostupne": true,
     "polozky": [
       {
-        "nazev": "Hovězí vývar s nudlemi a zeleninou",
+        "nazev": "Hrachová s majoránkou",
         "cena": "v ceně"
       },
       {
-        "nazev": "Lasagne Quattro Formaggi (Grilovaná kuřecí prsíčka, sýrová omáčka ze čtyř druhů sýru, bešamel) salátek",
+        "nazev": "Pečené kuřecí stehno s paprikou, cibulí a olivami, dušená rýže",
         "cena": "174 Kč"
       },
       {
-        "nazev": "Hovězí svíčková, redukce z brusinek, citron a houskový knedlík",
+        "nazev": "Segedínský vepřový guláš s houskovými knedlíky",
+        "cena": "184 Kč"
+      },
+      {
+        "nazev": "Bacon & Cheese Burger (Hovězí maso, Cheddar, slanina, okurek, chipotle mayo a naše preclíková brioška) hranolky, tatarská omáčka",
         "cena": "214 Kč"
       },
       {
-        "nazev": "Chicken & Cheese Wrap (Grilované kuřecí prsíčka, cheddar, slanina, ledový salát, limetková mayo) hranolky a dresink",
-        "cena": "184 Kč"
-      },
-      {
-        "nazev": "Grilovaná vepřová kotleta s krémovou žampionovou omáčkou a pečené slaninové brambory, salátek",
+        "nazev": "Kuřecí prsíčko se zelenými fazolkami na slanině, silná výpeková omáčka, vařené brambory s pažitkou a dip",
         "cena": "184 Kč"
       }
     ],
-    "datum": "2026-12-21",
-    "aktualizovano": "16:40"
+    "datum": "2026-12-22",
+    "aktualizovano": "15:15"
   }
 ]
