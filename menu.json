@@ -1,178 +1,89 @@
 [
   {
     "restaurace": "Korzar",
-    "dostupne": true,
-    "polozky": [
-      {
-        "nazev": "Kuřecí vývar s masem a nudlemi",
-        "cena": "v ceně"
-      },
-      {
-        "nazev": "Cordon bleu plněný šunkou a ementálem, bramborová kaše, okurkový salát",
-        "cena": "199 Kč"
-      },
-      {
-        "nazev": "Vepřové srbské risotto, gouda, sterilovaný okurek",
-        "cena": "179 Kč"
-      },
-      {
-        "nazev": "Bezlepkové-Kuřecí steak zapečený broskví a mozzarellou, hranolky, domácí tatarka",
-        "cena": "189 Kč"
-      },
-      {
-        "nazev": "Bezlepkové-italské risotto, grilovaná zelenina, kuřecí prso, parmazán",
-        "cena": "199 Kč"
-      },
-      {
-        "nazev": "Smažená gouda na přepuštěném másle, vařený brambor s máslem a petrželí, domácí tatarka",
-        "cena": "219 Kč"
-      }
-    ],
-    "datum": "2026-12-23",
-    "aktualizovano": "14:58"
+    "dostupne": false,
+    "duvod": "Menu není dostupné",
+    "datum": "2026-12-24",
+    "aktualizovano": "15:01"
   },
   {
     "restaurace": "Pizzerie VIVA",
-    "dostupne": true,
-    "den": "středa",
-    "datum": "2026-12-23",
-    "polozky": [
-      {
-        "nazev": "polévka hrachová s krutony",
-        "cena": "v ceně"
-      },
-      {
-        "nazev": "PASTÝŘSKÝ koláč, hovězí ragú zapečené bramborovou kaší",
-        "cena": "192,-"
-      },
-      {
-        "nazev": "spaghetti aglio, olio, peperoncino, prosciutto crudo, gran moravia",
-        "cena": "198,-"
-      },
-      {
-        "nazev": "vánoční CAPRESE pizza",
-        "cena": "195,-"
-      },
-      {
-        "nazev": "CAESAR salát – krevety, cherry rajčata, římské listy, ancho dresink, krutony",
-        "cena": "219,-"
-      }
-    ],
-    "aktualizovano": "14:58"
+    "dostupne": false,
+    "duvod": "Menu není dostupné",
+    "datum": "2026-12-24",
+    "aktualizovano": "15:01"
   },
   {
     "restaurace": "SONO Grill & Bar",
     "dostupne": false,
     "duvod": "Kuchyně je dnes zavřená",
-    "datum": "2026-12-23",
-    "aktualizovano": "14:58"
+    "datum": "2026-12-24",
+    "aktualizovano": "15:01"
   },
   {
     "restaurace": "Fresh Menu (Šumavská/Veveří)",
-    "dostupne": true,
-    "polozky": [
-      {
-        "nazev": "Francouzská (1,3,9)",
-        "cena": "v ceně"
-      },
-      {
-        "nazev": "350g Domácí vánočka s mandlemi, kakao (1,3,7,8)",
-        "cena": "139 Kč"
-      },
-      {
-        "nazev": "120g Smažený kuřecí řízek, bramborový salát (1,3,7,9,10)",
-        "cena": "139 Kč"
-      },
-      {
-        "nazev": "150g Vepřový guláš s cibulí, houskové knedlíky (1,3,7)",
-        "cena": "149 Kč"
-      },
-      {
-        "nazev": "120g Štěpánská hovězí pečeně, dušená rýže (3) BL",
-        "cena": "149 Kč"
-      },
-      {
-        "nazev": "350g Těstovinový salát s tuňákem a vejcem, zelenina (1,3,4,7,10)",
-        "cena": "149 Kč"
-      }
-    ],
-    "datum": "2026-12-23",
-    "aktualizovano": "14:58"
+    "dostupne": false,
+    "duvod": "Menu není dostupné",
+    "datum": "2026-12-24",
+    "aktualizovano": "15:01"
   },
   {
     "restaurace": "Plzeňský dvůr",
     "dostupne": true,
     "polozky": [
       {
-        "nazev": "Kuřecí vývar s nudlemi",
+        "nazev": "Polévka dle denní nabídky",
         "cena": "v ceně"
       },
       {
-        "nazev": "150g Přírodní kuřecí závitek se slaninou a nivou, bramborové hranolky",
-        "cena": "179 Kč"
-      },
-      {
-        "nazev": "150g Svíčková na smetaně, houskové knedlíky",
-        "cena": "159 Kč"
+        "nazev": "ŠTĚDRÝ DEN - ZAVŘENO",
+        "cena": "v ceně"
       }
     ],
-    "datum": "2026-12-23",
-    "aktualizovano": "14:58"
+    "datum": "2026-12-24",
+    "aktualizovano": "15:01"
   },
   {
     "restaurace": "U Nemilosrdných Bratří",
-    "dostupne": true,
-    "polozky": [
-      {
-        "nazev": "0,2 l Fazolová polévka",
-        "cena": "v ceně"
-      },
-      {
-        "nazev": "250 g Kuřecí bbq paličky, hranolky",
-        "cena": "199,-"
-      },
-      {
-        "nazev": "150 g Masové ražniční, šťouchané brambory s cibulkou",
-        "cena": "199,-"
-      }
-    ],
-    "datum": "2026-12-23",
-    "aktualizovano": "14:58"
+    "dostupne": false,
+    "duvod": "Menu není dostupné",
+    "datum": "2026-12-24",
+    "aktualizovano": "15:01"
   },
   {
     "restaurace": "U Primů",
     "dostupne": true,
     "typ": "obrazek",
     "obrazek_url": "https://51ab6989b2.clvaw-cdnwnd.com/4fe39dd732ead9f425e69d5232108926/200001120-a3023a3025/menu%2021.-25.12.%20.jpeg?ph=51ab6989b2",
-    "datum": "2026-12-23",
-    "aktualizovano": "14:58"
+    "datum": "2026-12-24",
+    "aktualizovano": "15:01"
   },
   {
     "restaurace": "U Dřeváka Beer&Grill",
     "dostupne": true,
     "polozky": [
       {
-        "nazev": "Drůbeží vývar se zeleninou a nudlemi",
+        "nazev": "Valašská kyselica",
         "cena": "v ceně"
       },
       {
-        "nazev": "Smažený květák s vařenými máslovými brambory s petrželkou a naší tatarskou omáčkou",
+        "nazev": "Thajské červené kari s kuřecím masem, kokosovým mlékem, bambusem a citronovou trávou, jasmínová rýže s koriandrem",
         "cena": "174 Kč"
       },
       {
-        "nazev": "Pivovarský hovězí guláš, červená cibulka, houskové knedlíky",
+        "nazev": "Smažené řízečky z vepřové kotletky, bramborová máslová kaše, salátek",
+        "cena": "174 Kč"
+      },
+      {
+        "nazev": "Little Chef Burger (Hovězí maso, Chedar, grilovaná cibulka, salát, dresink) hranolky a dresink",
         "cena": "214 Kč"
       },
       {
-        "nazev": "Parmesan Chicken Bacon Wrap MENU (kuřecí prsíčka, sýr Gran Moravia, grilovaná slanina, salát, rajčata, ranch dresink) hranolky a dresink",
-        "cena": "184 Kč"
-      },
-      {
-        "nazev": "Dřevorubecká vepřová krkovice s vejcem, slaninou, opékané brambory se slaninou, česnekový dip",
+        "nazev": "Grilovaná kuřecí prsíčka s cheddarovou omáčkou, americké brambory, rukolový salátek se cherry rajčátky",
         "cena": "184 Kč"
       }
     ],
-    "datum": "2026-12-23",
-    "aktualizovano": "14:58"
+    "datum": "2026-12-24",
+    "aktualizovano": "15:01"
   }
 ]
