@@ -3,29 +3,29 @@
     "restaurace": "Korzar",
     "dostupne": false,
     "duvod": "Menu není dostupné",
-    "datum": "2026-12-24",
-    "aktualizovano": "15:01"
+    "datum": "2026-12-25",
+    "aktualizovano": "14:58"
   },
   {
     "restaurace": "Pizzerie VIVA",
     "dostupne": false,
     "duvod": "Menu není dostupné",
-    "datum": "2026-12-24",
-    "aktualizovano": "15:01"
+    "datum": "2026-12-25",
+    "aktualizovano": "14:58"
   },
   {
     "restaurace": "SONO Grill & Bar",
     "dostupne": false,
     "duvod": "Kuchyně je dnes zavřená",
-    "datum": "2026-12-24",
-    "aktualizovano": "15:01"
+    "datum": "2026-12-25",
+    "aktualizovano": "14:58"
   },
   {
     "restaurace": "Fresh Menu (Šumavská/Veveří)",
     "dostupne": false,
     "duvod": "Menu není dostupné",
-    "datum": "2026-12-24",
-    "aktualizovano": "15:01"
+    "datum": "2026-12-25",
+    "aktualizovano": "14:58"
   },
   {
     "restaurace": "Plzeňský dvůr",
@@ -36,54 +36,54 @@
         "cena": "v ceně"
       },
       {
-        "nazev": "ŠTĚDRÝ DEN - ZAVŘENO",
+        "nazev": "PRVNÍ SVÁTEK VÁNOČNÍ -ZAVŘENO",
         "cena": "v ceně"
       }
     ],
-    "datum": "2026-12-24",
-    "aktualizovano": "15:01"
+    "datum": "2026-12-25",
+    "aktualizovano": "14:58"
   },
   {
     "restaurace": "U Nemilosrdných Bratří",
     "dostupne": false,
     "duvod": "Menu není dostupné",
-    "datum": "2026-12-24",
-    "aktualizovano": "15:01"
+    "datum": "2026-12-25",
+    "aktualizovano": "14:58"
   },
   {
     "restaurace": "U Primů",
     "dostupne": true,
     "typ": "obrazek",
     "obrazek_url": "https://51ab6989b2.clvaw-cdnwnd.com/4fe39dd732ead9f425e69d5232108926/200001120-a3023a3025/menu%2021.-25.12.%20.jpeg?ph=51ab6989b2",
-    "datum": "2026-12-24",
-    "aktualizovano": "15:01"
+    "datum": "2026-12-25",
+    "aktualizovano": "14:58"
   },
   {
     "restaurace": "U Dřeváka Beer&Grill",
     "dostupne": true,
     "polozky": [
       {
-        "nazev": "Valašská kyselica",
+        "nazev": "Bramborová s kořenovou zeleninou",
         "cena": "v ceně"
       },
       {
-        "nazev": "Thajské červené kari s kuřecím masem, kokosovým mlékem, bambusem a citronovou trávou, jasmínová rýže s koriandrem",
+        "nazev": "Smažený sýr s máslovými bramborami, naše tatarská omáčka, zeleninový salátek",
         "cena": "174 Kč"
       },
       {
-        "nazev": "Smažené řízečky z vepřové kotletky, bramborová máslová kaše, salátek",
+        "nazev": "Gangster Bowl - menu version (8 hodin pečené vepřové maso, natrhané a promíchané s naší BBQ omáčkou a zapečené vyzrálým cheddarem, hranolky)",
         "cena": "174 Kč"
       },
       {
-        "nazev": "Little Chef Burger (Hovězí maso, Chedar, grilovaná cibulka, salát, dresink) hranolky a dresink",
-        "cena": "214 Kč"
+        "nazev": "BBQ Chicken Quesadilla (Grilovaná kuřecí prsíčka, cheddar, cherry rajčátka a naše BBQ omáčka) hranolky a slaninová mayo",
+        "cena": "184 Kč"
       },
       {
-        "nazev": "Grilovaná kuřecí prsíčka s cheddarovou omáčkou, americké brambory, rukolový salátek se cherry rajčátky",
+        "nazev": "Grilovaný kuřecí steak s grilovanou zeleninou, štouchané brambory se smaženou cibulkou a mátový dresink",
         "cena": "184 Kč"
       }
     ],
-    "datum": "2026-12-24",
-    "aktualizovano": "15:01"
+    "datum": "2026-12-25",
+    "aktualizovano": "14:58"
   }
 ]
