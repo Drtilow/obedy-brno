@@ -4,20 +4,20 @@
     "dostupne": true,
     "polozky": [
       {
-        "nazev": "Čočková s uzeninou",
+        "nazev": "Mrkvový krém se zázvorem a kokosovým mlékem a pomerančem",
         "cena": "v ceně"
       },
       {
-        "nazev": "Lasagne bolognese, milanská omáčka, bazalka",
+        "nazev": "Kuře na paprice, špecle",
+        "cena": "179 Kč"
+      },
+      {
+        "nazev": "Bezlepkové-Korejský bibimbab (Naše trhané hovězí hrudí, čerstvá zelenina-zelí, okurek, mrkev, ředkvička, zelí, volské oko, sezam), jasmínová rýže",
         "cena": "199 Kč"
       },
       {
-        "nazev": "Kuřecí gyros, hranolky, červená cibule, salátek, tzatziki",
-        "cena": "189 Kč"
-      },
-      {
-        "nazev": "Bezlepkové-Vykoštěné uzené vepřové koleno, výpek z kořenové zeleniny, šťouchané brambory, salátek",
-        "cena": "189 Kč"
+        "nazev": "Qurrito, kuřecí maso, směs sýrů, guacamole, zakysaná smetana, hranolky",
+        "cena": "199 Kč"
       },
       {
         "nazev": "Bezlepkové-hovězí znojemská pečeně, jasmínová rýže",
@@ -28,45 +28,45 @@
         "cena": "199 Kč"
       }
     ],
-    "datum": "2026-12-28",
-    "aktualizovano": "17:54"
+    "datum": "2026-12-29",
+    "aktualizovano": "16:10"
   },
   {
     "restaurace": "Pizzerie VIVA",
     "dostupne": false,
     "duvod": "Menu není dostupné",
-    "datum": "2026-12-28",
-    "aktualizovano": "17:54"
+    "datum": "2026-12-29",
+    "aktualizovano": "16:10"
   },
   {
     "restaurace": "SONO Grill & Bar",
     "dostupne": false,
     "duvod": "Menu není dostupné",
-    "datum": "2026-12-28",
-    "aktualizovano": "17:54"
+    "datum": "2026-12-29",
+    "aktualizovano": "16:10"
   },
   {
     "restaurace": "Fresh Menu (Šumavská/Veveří)",
     "dostupne": true,
     "polozky": [
       {
-        "nazev": "Pórková s bramborem (1,7)",
+        "nazev": "Hrstková (1,7,9)",
         "cena": "v ceně"
       },
       {
-        "nazev": "200g Smažený květák, vařené brambory, domácí tatarská omáčka (1,3,7,10)",
+        "nazev": "350g Špagety s tomatovou omáčkou a parmazánem (1,3,7)",
         "cena": "139 Kč"
       },
       {
-        "nazev": "120g Kuřecí prsíčko se sýrovou omáčkou, vařené těstoviny (1,3,7)",
+        "nazev": "350g Houbový kuba s uzeným masem, chléb (1,7)",
         "cena": "139 Kč"
       },
       {
-        "nazev": "150g Vepřová pečeně po cikánsku, dušená rýže (-) BL",
+        "nazev": "150g Kuřecí nudličky po čínsku, dušená rýže (1,6)",
         "cena": "149 Kč"
       },
       {
-        "nazev": "150g Pečená kuřecí roláda, zeleninový kuskus (1,3,7,9,10)",
+        "nazev": "150g Pečená vepřová krkovička, bramborová kaše, okurek (7) BL",
         "cena": "149 Kč"
       },
       {
@@ -74,15 +74,15 @@
         "cena": "149 Kč"
       }
     ],
-    "datum": "2026-12-28",
-    "aktualizovano": "17:54"
+    "datum": "2026-12-29",
+    "aktualizovano": "16:10"
   },
   {
     "restaurace": "Plzeňský dvůr",
     "dostupne": true,
     "polozky": [
       {
-        "nazev": "Krupicová polévka",
+        "nazev": "Gulášová polévka",
         "cena": "v ceně"
       },
       {
@@ -90,67 +90,67 @@
         "cena": "179 Kč"
       },
       {
-        "nazev": "300g Špagety carbonara sypané parmazánem",
+        "nazev": "150g Pečený vepřový bůček s nádivkou, vařené brambory",
         "cena": "159 Kč"
       },
       {
-        "nazev": "150g Kuřecí prsa na grilu, sázené vejce, bramborové hranolky",
+        "nazev": "150g Hovězí kostky na česneku, dušená rýže",
         "cena": "159 Kč"
       }
     ],
-    "datum": "2026-12-28",
-    "aktualizovano": "17:54"
+    "datum": "2026-12-29",
+    "aktualizovano": "16:10"
   },
   {
     "restaurace": "U Nemilosrdných Bratří",
     "dostupne": true,
     "polozky": [
       {
-        "nazev": "0,2 l Hovězí vývar s játrovými knedlíčky a nudlemi",
+        "nazev": "0,2l Špenátový krém",
         "cena": "v ceně"
       },
       {
-        "nazev": "150 g Smažený sýr, vařené brambory a tatarka",
-        "cena": "199,-"
+        "nazev": "150 g Kuřecí prso na grilu, hranolky, salátek",
+        "cena": "189,-"
       }
     ],
-    "datum": "2026-12-28",
-    "aktualizovano": "17:54"
+    "datum": "2026-12-29",
+    "aktualizovano": "16:10"
   },
   {
     "restaurace": "U Primů",
     "dostupne": true,
     "typ": "obrazek",
-    "obrazek_url": "https://51ab6989b2.clvaw-cdnwnd.com/4fe39dd732ead9f425e69d5232108926/200001122-8107b8107d/menu%2028.-31.12.jpeg?ph=51ab6989b2",
-    "datum": "2026-12-28",
-    "aktualizovano": "17:54"
+    "obrazek_url": "https://51ab6989b2.clvaw-cdnwnd.com/4fe39dd732ead9f425e69d5232108926/200001124-14a7014a72/menu%2028.-31.12.2026.jpeg?ph=51ab6989b2",
+    "datum": "2026-12-29",
+    "aktualizovano": "16:10"
   },
   {
     "restaurace": "U Dřeváka Beer&Grill",
     "dostupne": true,
     "polozky": [
       {
-        "nazev": "Česnečka se zeleninou a brambory",
+        "nazev": "Hovězí vývar se zeleninou a nudlemi",
         "cena": "v ceně"
       },
       {
-        "nazev": "Smažený holandský řízek se sýrem, bramborová kaše a kyselá okurka",
+        "nazev": "Pečené kuřecí stehýnko s nádivkou, jasmínová rýže",
         "cena": "174 Kč"
       },
       {
-        "nazev": "Lasagne s hovězím boloňským masovým ragú, sýr Gran Moravia a salátkem",
-        "cena": "194 Kč"
+        "nazev": "Vepřové výpečky se smetanovým listovým špenátem a bramborovými knedlíky",
+        "cena": "190 Kč"
       },
       {
-        "nazev": "Tortilla plněná grilovanými kuřecími prsíčky, cheddarem, rajčátky, salátem a dipem, hranolky s dresinkem",
-        "cena": "184 Kč"
+        "nazev": "1940´s MENU Burger (hovězí mleté, Cheddar, červená cibule, Heinz kečup, Americká hořčice) hranolky a dresink",
+        "cena": "214 Kč"
       },
       {
-        "nazev": "Grilovaná vepřová kotleta s krémovou dijonskou omáčkou, pečené slaninové brambory a salátek",
+        "nazev": "Grilované kuřecí prsíčko, grilovaná kukuřice se slaninou a vařené brambory s pažitkou",
         "cena": "184 Kč"
       }
     ],
-    "datum": "2026-12-28",
-    "aktualizovano": "17:54"
+    "datum": "2026-12-29",
+    "aktualizovano": "16:10"
   }
 ]
